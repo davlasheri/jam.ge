@@ -10,7 +10,13 @@ A web app (Georgian UI) that keeps a list of your cars and shows, for each one:
 
 Similar to Borbalo and lookup.ge. Accounts, push reminders and in-app payment come later.
 
-## Run it
+## Try it on GitHub (no setup)
+
+On the repo page: **Code → Codespaces → Create codespace on main** (or on a PR branch). It installs everything, starts the app in demo mode and opens it in a new browser tab. Stop the codespace when you're done so it doesn't use your free hours.
+
+Every pull request also runs lint, type check, tests and a production build in GitHub Actions (`.github/workflows/ci.yml`).
+
+## Run it locally
 
 ```bash
 npm install
