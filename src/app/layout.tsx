@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "Jam.ge — ჯარიმები და ტექდათვალიერება",
   description: "თქვენი მანქანების ჯარიმები, ტექდათვალიერება, დაზღვევა და საბაზრო ფასი ერთ ადგილას",
   applicationName: "Jam.ge",
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/manifest.webmanifest`,
+  icons: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.ico`,
 };
 
 export const viewport: Viewport = {

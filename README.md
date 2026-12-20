@@ -10,6 +10,10 @@ A web app (Georgian UI) that keeps a list of your cars and shows, for each one:
 
 Similar to Borbalo and lookup.ge. Accounts, push reminders and in-app payment come later.
 
+## Demo site
+
+Every push to `main` publishes a static demo to GitHub Pages: https://davlasheri.github.io/jam.ge/ (`.github/workflows/pages.yml`). It has no server, so demo data is computed in the browser. Build it locally with `GITHUB_PAGES=true NEXT_PUBLIC_STATIC=true npm run build` (output in `out/`).
+
 ## Try it on GitHub (no setup)
 
 On the repo page: **Code → Codespaces → Create codespace on main** (or on a PR branch). It installs everything, starts the app in demo mode and opens it in a new browser tab. Stop the codespace when you're done so it doesn't use your free hours.

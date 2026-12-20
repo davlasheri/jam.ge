@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Car, Fine, InspectionState, VehicleReport } from "@/lib/types";
 import { amountDueToday, daysUntil, inspectionState, totalDue } from "@/lib/status";
 import { formatDate, formatGel, formatMoney } from "@/lib/format";
+import { fetchReport } from "@/lib/client";
 
 interface Props {
   car: Car;
@@ -74,14 +75,8 @@ export function CarCard({ car, onRemove, onUpdate }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/vehicle", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plate: car.plate, techPassport: car.techPassport, make: car.make, model: car.model, year: car.year }),
-    })
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "შეცდომა");
+    fetchReport(car)
+      .then((data) => {
         if (!cancelled) {
           setReport(data);
           setError(null);
@@ -96,6 +91,7 @@ export function CarCard({ car, onRemove, onUpdate }: Props) {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch only when lookup fields change
   }, [car.plate, car.techPassport, car.make, car.model, car.year, refreshKey]);
 
   const load = () => {
